@@ -20,7 +20,7 @@ export const getSecurityStats = createServerFn({ method: "GET" })
 // Used at admin-panel entry and before privileged actions.
 export const challenge2FA = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { code: string }) => {
+  .validator((i: { code: string }) => {
     if (!/^[0-9]{6}$/.test((i.code || "").trim())) throw new Error("Enter the 6-digit code");
     return { code: i.code.trim() };
   })

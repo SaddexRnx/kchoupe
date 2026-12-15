@@ -778,7 +778,7 @@ function TestChatPanel({ customModels }: { customModels: CustomModelRow[] }) {
           <span className="text-xs text-muted-foreground">Model:</span>
           <select value={modelId} onChange={(e) => setModelId(e.target.value)}
             className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-xs">
-            <option value="">Lovable AI · gemini-2.5-flash (default)</option>
+            <option value="">Built-in · gemini-2.5-flash (default)</option>
             {customModels.filter((m) => m.last_test_status === "ok").map((m) => (
               <option key={m.id} value={m.id}>{m.label}</option>
             ))}

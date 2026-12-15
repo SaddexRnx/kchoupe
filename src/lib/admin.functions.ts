@@ -70,7 +70,7 @@ export const listAllUsers = createServerFn({ method: "GET" })
 
 export const getUserDetails = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { userId: string }) => i)
+  .validator((i: { userId: string }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data: res, error } = await context.supabase.rpc("admin_user_details", { _user_id: data.userId });
@@ -144,7 +144,7 @@ export const listAllIntegrations = createServerFn({ method: "GET" })
 
 export const setUserAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { userId: string; makeAdmin: boolean }) => i)
+  .validator((i: { userId: string; makeAdmin: boolean }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     await assert2FAFresh(context.supabase, context.userId);
@@ -169,7 +169,7 @@ export const setUserAdmin = createServerFn({ method: "POST" })
 
 export const updateWorkspacePlan = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId: string; plan: string; extendDays?: number }) => i)
+  .validator((i: { workspaceId: string; plan: string; extendDays?: number }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     await assert2FAFresh(context.supabase, context.userId);
@@ -185,7 +185,7 @@ export const updateWorkspacePlan = createServerFn({ method: "POST" })
 
 export const deleteWorkspace = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId: string }) => i)
+  .validator((i: { workspaceId: string }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     await assert2FAFresh(context.supabase, context.userId);
@@ -198,7 +198,7 @@ export const deleteWorkspace = createServerFn({ method: "POST" })
 
 export const deleteUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { userId: string }) => i)
+  .validator((i: { userId: string }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     await assert2FAFresh(context.supabase, context.userId);
@@ -213,7 +213,7 @@ export const deleteUser = createServerFn({ method: "POST" })
 
 export const broadcastNotification = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { title: string; body?: string; kind?: string }) => i)
+  .validator((i: { title: string; body?: string; kind?: string }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     await assert2FAFresh(context.supabase, context.userId);
@@ -239,7 +239,7 @@ export const broadcastNotification = createServerFn({ method: "POST" })
 
 export const adminSetBan = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { userId: string; banned: boolean; reason?: string }) => i)
+  .validator((i: { userId: string; banned: boolean; reason?: string }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     await assert2FAFresh(context.supabase, context.userId);
@@ -267,7 +267,7 @@ export const adminListBanStatus = createServerFn({ method: "GET" })
 
 export const adminReplyToTicket = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { ticketId: string; body: string }) => i)
+  .validator((i: { ticketId: string; body: string }) => i)
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data: t, error: tErr } = await context.supabase

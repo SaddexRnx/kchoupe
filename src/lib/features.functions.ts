@@ -43,7 +43,7 @@ export const start2FASetup = createServerFn({ method: "POST" })
 
 export const verify2FA = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { code: string }) => {
+  .validator((i: { code: string }) => {
     if (!/^\d{6}$/.test(i.code || "")) throw new Error("Enter the 6-digit code");
     return i;
   })
@@ -60,9 +60,12 @@ export const verify2FA = createServerFn({ method: "POST" })
     const delta = totp.validate({ token: data.code, window: 1 });
     if (delta === null) throw new Error("Invalid code — try again");
     // generate 8 backup codes
-    const backup = Array.from({ length: 8 }, () =>
-      Math.random().toString(36).slice(2, 6) + "-" + Math.random().toString(36).slice(2, 6),
-    );
+    // Backup codes unlock the account, so they need a secure random source.
+    const { randomBytes } = await import("node:crypto");
+    const backup = Array.from({ length: 8 }, () => {
+      const hex = randomBytes(5).toString("hex");
+      return `${hex.slice(0, 5)}-${hex.slice(5)}`;
+    });
     const { error } = await supabase
       .from("profiles")
       .update({ totp_enabled: true, totp_backup_codes: backup })
@@ -121,7 +124,7 @@ export const requestDataExport = createServerFn({ method: "POST" })
 
 export const requestAccountDelete = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { confirm: string }) => {
+  .validator((i: { confirm: string }) => {
     if (i.confirm !== "DELETE") throw new Error("Type DELETE to confirm");
     return i;
   })
@@ -142,7 +145,7 @@ export const requestAccountDelete = createServerFn({ method: "POST" })
 /* ============ WORKSPACE BACKUPS ============ */
 export const createBackup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId: string; label?: string }) => i)
+  .validator((i: { workspaceId: string; label?: string }) => i)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: isOwner } = await supabase.rpc("is_workspace_owner",
@@ -172,7 +175,7 @@ export const createBackup = createServerFn({ method: "POST" })
 
 export const listBackups = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId: string }) => i)
+  .validator((i: { workspaceId: string }) => i)
   .handler(async ({ data, context }) => {
     const { data: rows, error } = await context.supabase
       .from("workspace_backups").select("id,label,size_bytes,created_at")
@@ -183,7 +186,7 @@ export const listBackups = createServerFn({ method: "GET" })
 
 export const restoreBackup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { backupId: string; workspaceId: string }) => i)
+  .validator((i: { backupId: string; workspaceId: string }) => i)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: isOwner } = await supabase.rpc("is_workspace_owner",
@@ -209,7 +212,7 @@ export const restoreBackup = createServerFn({ method: "POST" })
 
 export const deleteBackup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { backupId: string }) => i)
+  .validator((i: { backupId: string }) => i)
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.from("workspace_backups").delete().eq("id", data.backupId);
     if (error) throw new Error(error.message);
@@ -231,7 +234,7 @@ export const getReferralStats = createServerFn({ method: "GET" })
 /* ============ STOREFRONT ============ */
 export const updateStorefront = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId: string; enabled?: boolean; slug?: string; tagline?: string; logoUrl?: string }) => i)
+  .validator((i: { workspaceId: string; enabled?: boolean; slug?: string; tagline?: string; logoUrl?: string }) => i)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: isOwner } = await supabase.rpc("is_workspace_owner",
@@ -256,7 +259,7 @@ export const updateStorefront = createServerFn({ method: "POST" })
 /* ============ CURRENCY ============ */
 export const updateCurrency = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId: string; currency: string; country?: string }) => {
+  .validator((i: { workspaceId: string; currency: string; country?: string }) => {
     if (!/^[A-Z]{3}$/.test(i.currency)) throw new Error("Currency must be a 3-letter ISO code (e.g. DZD, USD, EUR)");
     return i;
   })
@@ -275,7 +278,7 @@ export const updateCurrency = createServerFn({ method: "POST" })
 /* ============ HUMAN HANDOFF ============ */
 export const takeOverConversation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { conversationId: string; takeOver: boolean }) => i)
+  .validator((i: { conversationId: string; takeOver: boolean }) => i)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { error } = await supabase.from("inbox_conversations").update({
@@ -290,7 +293,7 @@ export const takeOverConversation = createServerFn({ method: "POST" })
 /* ============ AUDIT LOG ============ */
 export const listAuditLog = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId?: string; limit?: number }) => i)
+  .validator((i: { workspaceId?: string; limit?: number }) => i)
   .handler(async ({ data, context }) => {
     const q = context.supabase.from("audit_log")
       .select("id,action,target_type,target_id,metadata,actor_email,created_at,ip")
@@ -304,7 +307,7 @@ export const listAuditLog = createServerFn({ method: "GET" })
 
 export const writeAuditEntry = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { workspaceId?: string; action: string; targetType?: string; targetId?: string; metadata?: Record<string, unknown> }) => {
+  .validator((i: { workspaceId?: string; action: string; targetType?: string; targetId?: string; metadata?: Record<string, unknown> }) => {
     if (!i.action || i.action.length > 80) throw new Error("Invalid action");
     return i;
   })
@@ -345,7 +348,7 @@ export const listTemplates = createServerFn({ method: "GET" })
 
 export const installTemplate = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { templateSlug: string; workspaceId: string }) => i)
+  .validator((i: { templateSlug: string; workspaceId: string }) => i)
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: isMember } = await supabase.rpc("is_workspace_member",

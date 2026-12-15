@@ -40,7 +40,7 @@ export const listOrders = createServerFn({ method: "GET" })
 
 export const createOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     customer_name: string; customer_email?: string; product_summary: string;
     amount: number; currency?: string; status?: OrderRow["status"];
     confirmed_by_ai?: boolean; ai_employee_id?: string | null; notes?: string;
@@ -52,7 +52,7 @@ export const createOrder = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }): Promise<OrderRow> => {
     const ws = await workspaceId(context);
-    const order_no = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+    const order_no = `ORD-${100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)}`;
     const { data: row, error } = await context.supabase.from("orders").insert({
       workspace_id: ws,
       order_no,
@@ -74,7 +74,7 @@ export const createOrder = createServerFn({ method: "POST" })
 
 export const updateOrderStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string; status: OrderRow["status"] }) => {
+  .validator((input: { id: string; status: OrderRow["status"] }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })
@@ -90,7 +90,7 @@ export const updateOrderStatus = createServerFn({ method: "POST" })
 
 export const updateOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string; status?: OrderStatus; notes?: string | null; seen?: boolean }) => {
+  .validator((input: { id: string; status?: OrderStatus; notes?: string | null; seen?: boolean }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })
@@ -111,7 +111,7 @@ export const updateOrder = createServerFn({ method: "POST" })
 
 export const deleteOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => {
+  .validator((input: { id: string }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })
@@ -143,7 +143,7 @@ export type DashboardStats = {
 
 export const dashboardStats = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input?: { periodDays?: number }) => ({ periodDays: input?.periodDays ?? 30 }))
+  .validator((input?: { periodDays?: number }) => ({ periodDays: input?.periodDays ?? 30 }))
   .handler(async ({ data, context }): Promise<DashboardStats> => {
     const ws = await workspaceId(context);
     const dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);

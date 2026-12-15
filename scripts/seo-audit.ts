@@ -67,7 +67,7 @@ for (const file of walk(ROOT)) {
   const priv = isPrivate(slug);
   const hasNoindex = /['"]robots['"]\s*,\s*content:\s*['"][^'"]*noindex/i.test(src);
   const hasCanonical = /rel:\s*['"]canonical['"]/i.test(src);
-  const canonicalMatch = src.match(/rel:\s*['"]canonical['"]\s*,\s*href:\s*['"]([^'"]+)['"]/i);
+  const canonicalMatch = src.match(/rel:\s*['"]canonical['"]\s*,\s*href:\s*['"`]([^'"`]+)['"`]/i);
   const hasHeaderCall = /setNoIndexHeader\s*\(/.test(src);
 
   const rel = relative(ROOT, file);

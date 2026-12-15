@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { generateText } from "ai";
 import { z } from "zod";
-import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
+import { createAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const Input = z.object({
@@ -29,12 +29,10 @@ function checkRate(userId: string) {
 
 export const translateBatch = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => Input.parse(input))
+  .validator((input: unknown) => Input.parse(input))
   .handler(async ({ data, context }): Promise<{ translations: string[] }> => {
     checkRate(context.userId);
-    const key = process.env.LOVABLE_API_KEY;
-    if (!key) throw new Error("Missing LOVABLE_API_KEY");
-    const gateway = createLovableAiGatewayProvider(key);
+    const gateway = createAiGatewayProvider();
 
     const system = `You are a professional UI translator for a SaaS product called "KC".
 Translate every input string from English into ${LANG_NAME[data.lang]}.
@@ -42,7 +40,7 @@ Rules:
 - Output ONLY a JSON array of strings, same length and same order as input. No prose, no keys, no code fences.
 - Preserve leading/trailing whitespace, punctuation, emojis, and casing style.
 - Keep placeholders like {name}, {n}, {t}, {q}, %s, %d, $variable, #hashtag EXACTLY as-is.
-- Keep URLs, emails, file paths, code snippets, brand names ("KC", "Lovable", "WhatsApp", "Shopify", "Telegram", "Instagram", "Facebook", "Stripe", "Nova", "Ember", "Aurora", "KC") UNTRANSLATED.
+- Keep URLs, emails, file paths, code snippets, brand names ("KC", "WhatsApp", "Shopify", "Telegram", "Instagram", "Facebook", "Stripe", "Nova", "Ember", "Aurora", "KC") UNTRANSLATED.
 - Keep numeric values and currency codes unchanged.
 - Never add explanations, quotes around the array, or trailing commas.
 - If a string is already in the target language or has no translatable words, return it unchanged.`;

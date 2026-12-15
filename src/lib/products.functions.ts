@@ -38,7 +38,7 @@ export const listProducts = createServerFn({ method: "GET" })
 
 export const createProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     name: string; category: string; price: number; stock: number; currency?: string; image_emoji?: string; sku?: string; description?: string;
   }) => {
     if (!input?.name?.trim()) throw new Error("Name required");
@@ -70,7 +70,7 @@ export const createProduct = createServerFn({ method: "POST" })
 
 export const bulkImportProducts = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     items: { sku?: string; name: string; category?: string; price: number; stock?: number; currency?: string; image_emoji?: string; description?: string }[];
   }) => {
     if (!Array.isArray(input?.items) || !input.items.length) throw new Error("No rows to import");
@@ -104,7 +104,7 @@ export const bulkImportProducts = createServerFn({ method: "POST" })
 
 export const updateProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: Partial<ProductRow> & { id: string }) => {
+  .validator((input: Partial<ProductRow> & { id: string }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })
@@ -122,7 +122,7 @@ export const updateProduct = createServerFn({ method: "POST" })
 
 export const deleteProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => {
+  .validator((input: { id: string }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })
@@ -134,7 +134,7 @@ export const deleteProduct = createServerFn({ method: "POST" })
 
 export const duplicateProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => {
+  .validator((input: { id: string }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })

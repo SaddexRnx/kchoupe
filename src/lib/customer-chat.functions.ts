@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { generateText } from "ai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { createLovableAiGatewayProvider } from "./ai-gateway.server";
+import { createAiGatewayProvider } from "./ai-gateway.server";
 
 // Strict prompt: AI acts only as a store assistant, answers only from provided catalog.
 const SYSTEM_GUARDRAIL = `You are KC, a customer-support assistant for ONE specific online store.
@@ -77,7 +77,7 @@ function buildCatalog(products: any[]): string {
 
 export const askCustomerAssistant = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     message: string;
     history?: { role: "user" | "assistant"; content: string }[];
     customModelId?: string;
@@ -123,7 +123,7 @@ export const askCustomerAssistant = createServerFn({ method: "POST" })
 
     const system = `${SYSTEM_GUARDRAIL}\n\n${catalog}${deliveryBlock}`;
 
-    // Route: custom model if selected, else Lovable AI Gateway
+    // Route: custom model if selected, else the built-in AI
     let model: any;
     if (data.customModelId) {
       const { data: cm, error } = await supabase
@@ -137,9 +137,7 @@ export const askCustomerAssistant = createServerFn({ method: "POST" })
       });
       model = provider(cm.model_id);
     } else {
-      const apiKey = process.env.LOVABLE_API_KEY;
-      if (!apiKey) throw new Error("Missing LOVABLE_API_KEY");
-      const gw = createLovableAiGatewayProvider(apiKey);
+      const gw = createAiGatewayProvider();
       model = gw(data.fallbackModel || "google/gemini-2.5-flash");
     }
 

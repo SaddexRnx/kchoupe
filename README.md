@@ -46,13 +46,13 @@ bun install
 bun dev
 ```
 
-The dev server listens on http://localhost:8080. Cloud credentials are provisioned inside Lovable.
+The dev server listens on http://localhost:8080. Copy `.env.example` to `.env` and fill in your Supabase project.
 
 ## Environment variables
 
 Public (safe to expose): `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID`.
 
-Server only: `LOVABLE_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and optionally `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, or carrier keys per workspace.
+Server only: `AI_GATEWAY_URL`, `AI_GATEWAY_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and optionally `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, or carrier keys per workspace.
 
 ## Project structure
 

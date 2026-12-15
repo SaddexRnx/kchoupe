@@ -73,7 +73,7 @@ export const listIntegrations = createServerFn({ method: "GET" })
 
 export const saveIntegration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     integration_key: string;
     category_id: string;
     status?: IntegrationStatus;
@@ -114,7 +114,7 @@ export const saveIntegration = createServerFn({ method: "POST" })
 
 export const setIntegrationAssignments = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     integration_key: string;
     category_id: string;
     assigned_employees: string[];
@@ -151,7 +151,7 @@ export const setIntegrationAssignments = createServerFn({ method: "POST" })
 
 export const disconnectIntegration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { integration_key: string }) => {
+  .validator((input: { integration_key: string }) => {
     if (!input?.integration_key?.trim()) throw new Error("integration_key required");
     return input;
   })
@@ -168,7 +168,7 @@ export const disconnectIntegration = createServerFn({ method: "POST" })
 
 export const testIntegration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { integration_key: string; category_id: string }) => {
+  .validator((input: { integration_key: string; category_id: string }) => {
     if (!input?.integration_key?.trim()) throw new Error("integration_key required");
     return input;
   })
@@ -217,7 +217,7 @@ export const testIntegration = createServerFn({ method: "POST" })
 
 export const reauthIntegration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { integration_key: string; category_id: string }) => {
+  .validator((input: { integration_key: string; category_id: string }) => {
     if (!input?.integration_key?.trim()) throw new Error("integration_key required");
     return input;
   })

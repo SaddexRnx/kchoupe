@@ -59,7 +59,7 @@ function loadRoutes(): Route[] {
     const src = readFileSync(file, "utf8");
     if (!/createFileRoute\(/.test(src)) continue;
     const top = slug.split(/[/.]/)[0];
-    const canonicalMatch = src.match(/rel:\s*['"]canonical['"]\s*,\s*href:\s*['"]([^'"]+)['"]/i);
+    const canonicalMatch = src.match(/rel:\s*['"]canonical['"]\s*,\s*href:\s*['"`]([^'"`]+)['"`]/i);
     // Fallback: `href: URL` referencing a top-level `const URL = "https://..."`.
     let canonicalHref = canonicalMatch ? canonicalMatch[1] : null;
     if (!canonicalHref && /rel:\s*['"]canonical['"]\s*,\s*href:\s*[A-Za-z_$][\w$]*/i.test(src)) {

@@ -3,7 +3,7 @@
 
 import { generateText } from "ai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import { createLovableAiGatewayProvider } from "./ai-gateway.server";
+import { createAiGatewayProvider } from "./ai-gateway.server";
 
 export type InboundChannel = "telegram" | "instagram" | "facebook_page" | "whatsapp" | "web";
 
@@ -339,9 +339,7 @@ export async function handleInbound(msg: InboundMessage): Promise<{ reply: strin
   }
 
   // 7) Model
-  const apiKey = process.env.LOVABLE_API_KEY;
-  if (!apiKey) throw new Error("LOVABLE_API_KEY missing");
-  const gw = createLovableAiGatewayProvider(apiKey);
+  const gw = createAiGatewayProvider();
   const model = gw(empModel);
 
   let reply = "";
@@ -365,7 +363,7 @@ export async function handleInbound(msg: InboundMessage): Promise<{ reply: strin
       const amount = Number(prod.price) * orderTag.qty;
       const { data: ord } = await supabaseAdmin.from("orders").insert({
         workspace_id: wsId,
-        order_no: "ORD-" + Math.floor(1000 + Math.random() * 9000),
+        order_no: `ORD-${100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)}`,
         customer_name: orderTag.name,
         customer_email: null,
         product_summary: `${prod.name} × ${orderTag.qty}`,
