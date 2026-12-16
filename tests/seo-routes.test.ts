@@ -65,7 +65,7 @@ function loadRoutes(): Route[] {
     if (!canonicalHref && /rel:\s*['"]canonical['"]\s*,\s*href:\s*[A-Za-z_$][\w$]*/i.test(src)) {
       const varMatch = src.match(/rel:\s*['"]canonical['"]\s*,\s*href:\s*([A-Za-z_$][\w$]*)/i);
       if (varMatch) {
-        const constRe = new RegExp(`const\\s+${varMatch[1]}\\s*=\\s*['"]([^'"]+)['"]`);
+        const constRe = new RegExp(`const\\s+${varMatch[1]}\\s*=\\s*['"\`]([^'"\`]+)['"\`]`);
         const constMatch = src.match(constRe);
         if (constMatch) canonicalHref = constMatch[1];
       }
