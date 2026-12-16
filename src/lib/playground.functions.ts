@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { generateText } from "ai";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { enforceRateLimit } from "@/lib/rate-limit.server";
-import { createLovableAiGatewayProvider } from "./ai-gateway.server";
+import { createAiGatewayProvider } from "./ai-gateway.server";
 
 export type PlaygroundMessage = {
   id: string;
@@ -13,7 +13,7 @@ export type PlaygroundMessage = {
 
 export const sendPlaygroundMessage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     conversationId?: string;
     message: string;
     model: string;
@@ -27,8 +27,6 @@ export const sendPlaygroundMessage = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     await enforceRateLimit(supabase, "playground_chat", { limit: 40, windowSeconds: 60 });
-    const apiKey = process.env.LOVABLE_API_KEY;
-    if (!apiKey) throw new Error("Missing LOVABLE_API_KEY");
 
     // Get or create conversation
     let conversationId = data.conversationId;
@@ -92,7 +90,7 @@ export const sendPlaygroundMessage = createServerFn({ method: "POST" })
     for (const m of history ?? []) messages.push({ role: m.role as "user" | "assistant", content: m.content });
 
     // Call the model
-    const gateway = createLovableAiGatewayProvider(apiKey);
+    const gateway = createAiGatewayProvider();
     let assistantText = "";
     try {
       const result = await generateText({
@@ -124,7 +122,7 @@ export const sendPlaygroundMessage = createServerFn({ method: "POST" })
 
 export const listPlaygroundMessages = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { conversationId: string }) => {
+  .validator((input: { conversationId: string }) => {
     if (!input?.conversationId) throw new Error("conversationId required");
     return input;
   })
@@ -141,7 +139,7 @@ export const listPlaygroundMessages = createServerFn({ method: "GET" })
 
 export const resetPlaygroundConversation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { conversationId: string }) => {
+  .validator((input: { conversationId: string }) => {
     if (!input?.conversationId) throw new Error("conversationId required");
     return input;
   })

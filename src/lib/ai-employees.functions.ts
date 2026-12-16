@@ -51,7 +51,7 @@ export const listAiEmployees = createServerFn({ method: "GET" })
 
 export const createAiEmployee = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { name: string; role: string; model: string; system_prompt?: string; avatar_emoji?: string; greeting?: string; language?: string; temperature?: number; top_p?: number; max_tokens?: number; escalate_to_human?: boolean; use_knowledge?: boolean; use_products?: boolean }) => {
+  .validator((input: { name: string; role: string; model: string; system_prompt?: string; avatar_emoji?: string; greeting?: string; language?: string; temperature?: number; top_p?: number; max_tokens?: number; escalate_to_human?: boolean; use_knowledge?: boolean; use_products?: boolean }) => {
     if (!input?.name?.trim() || !input?.role?.trim() || !input?.model?.trim()) {
       throw new Error("Name, role and model are required");
     }
@@ -89,7 +89,7 @@ export const createAiEmployee = createServerFn({ method: "POST" })
 
 export const updateAiEmployee = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string; name?: string; role?: string; model?: string; system_prompt?: string | null; avatar_emoji?: string; status?: "active" | "training" | "paused"; greeting?: string | null; language?: string; temperature?: number; top_p?: number; max_tokens?: number; escalate_to_human?: boolean; use_knowledge?: boolean; use_products?: boolean }) => {
+  .validator((input: { id: string; name?: string; role?: string; model?: string; system_prompt?: string | null; avatar_emoji?: string; status?: "active" | "training" | "paused"; greeting?: string | null; language?: string; temperature?: number; top_p?: number; max_tokens?: number; escalate_to_human?: boolean; use_knowledge?: boolean; use_products?: boolean }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })
@@ -108,7 +108,7 @@ export const updateAiEmployee = createServerFn({ method: "POST" })
 
 export const deleteAiEmployee = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => {
+  .validator((input: { id: string }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })

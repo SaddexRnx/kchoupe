@@ -43,7 +43,7 @@ const MarkInput = z.object({ id: z.string().uuid().optional(), all: z.boolean().
 
 export const markNotificationsRead = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => MarkInput.parse(d))
+  .validator((d: unknown) => MarkInput.parse(d))
   .handler(async ({ context, data }) => {
     const wsId = await currentWorkspaceId(context.supabase, context.userId);
     if (!wsId) return { ok: true };

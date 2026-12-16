@@ -89,7 +89,7 @@ export function AiEmployees() {
   });
 
   const modelOptions = useMemo(() => ([
-    ...BUILTIN_MODELS.map((m) => ({ id: m.id, label: m.label, group: "Built-in (Lovable AI)", status: "ok" as const, custom: false })),
+    ...BUILTIN_MODELS.map((m) => ({ id: m.id, label: m.label, group: "Built-in", status: "ok" as const, custom: false })),
     ...customModels.map((m) => ({
       id: `custom:${m.id}`,
       label: `${m.label} · ${m.model_id}`,

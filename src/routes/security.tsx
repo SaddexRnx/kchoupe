@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MarketingPage } from "@/components/marketing/page-shell";
 import { Lock, ShieldCheck, KeyRound, Database, Users, AlertTriangle } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/security")({
   head: () => ({
@@ -9,9 +10,9 @@ export const Route = createFileRoute("/security")({
       { name: "description", content: "How KC protects your workspace, your data and your customers." },
       { property: "og:title", content: "Security — KC" },
       { property: "og:description", content: "How KC protects your workspace, your data and your customers." },
-      { property: "og:url", content: "https://kchoupe.lovable.app/security" },
+      { property: "og:url", content: `${SITE_URL}/security` },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/security" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/security` }],
   }),
 
   component: SecurityPage,

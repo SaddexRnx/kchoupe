@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Sparkles, Lock, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/components/pages/_shared";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/reset-password")({
   beforeLoad: () => setNoIndexHeader(),
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/reset-password")({
       { title: "Reset password — KC" },
       { name: "robots", content: "noindex, nofollow" },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/reset-password" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/reset-password` }],
   }),
   component: ResetPasswordPage,
 });

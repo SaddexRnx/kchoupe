@@ -73,7 +73,7 @@ async function pingChatCompletions(baseUrl: string, apiKey: string, model: strin
 
 export const saveCustomModel = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id?: string; label: string; base_url: string; model_id: string; api_key?: string }) => {
+  .validator((input: { id?: string; label: string; base_url: string; model_id: string; api_key?: string }) => {
     if (!input.label?.trim() || !input.base_url?.trim() || !input.model_id?.trim()) throw new Error("All fields required");
     return input;
   })
@@ -111,7 +111,7 @@ export const saveCustomModel = createServerFn({ method: "POST" })
 
 export const testCustomModel = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => {
+  .validator((input: { id: string }) => {
     if (!input.id) throw new Error("id required");
     return input;
   })
@@ -133,7 +133,7 @@ export const testCustomModel = createServerFn({ method: "POST" })
 
 export const deleteCustomModel = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => {
+  .validator((input: { id: string }) => {
     if (!input.id) throw new Error("id required");
     return input;
   })

@@ -32,7 +32,7 @@ const SELF_SERVE_PLANS = new Set(["trial"]);
 
 export const activatePlan = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { plan: string }) => {
+  .validator((input: { plan: string }) => {
     if (!input?.plan || !SELF_SERVE_PLANS.has(input.plan)) {
       throw new Error("Paid plans require checkout. Please complete payment to upgrade.");
     }

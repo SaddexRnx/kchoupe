@@ -1,9 +1,10 @@
 // Public storefront — anonymous browsers can view an enabled workspace's catalog.
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { SITE_URL } from "@/lib/site";
 
 const loadStorefront = createServerFn({ method: "GET" })
-  .inputValidator((i: { slug: string }) => i)
+  .validator((i: { slug: string }) => i)
   .handler(async ({ data }) => {
     const { createClient } = await import("@supabase/supabase-js");
     const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
@@ -30,7 +31,8 @@ export const Route = createFileRoute("/store/$slug")({
     if (!res) throw notFound();
     return res;
   },
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, params }) => ({
+    links: [{ rel: "canonical", href: `${SITE_URL}/store/${encodeURIComponent(params.slug)}` }],
     meta: loaderData ? [
       { title: `${loaderData.ws.name} — KC Store` },
       { name: "description", content: loaderData.ws.storefront_tagline ?? `Shop ${loaderData.ws.name} online.` },

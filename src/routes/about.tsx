@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MarketingPage } from "@/components/marketing/page-shell";
 import { Bot, Globe, Heart, Zap } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -9,9 +10,9 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "KC is building the AI workforce for North African commerce — trilingual, local-first, revenue-focused." },
       { property: "og:title", content: "About KC" },
       { property: "og:description", content: "Built in Algiers, made for Algeria, Tunisia and Morocco." },
-      { property: "og:url", content: "https://kchoupe.lovable.app/about" },
+      { property: "og:url", content: `${SITE_URL}/about` },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/about" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
   }),
 
   component: AboutPage,

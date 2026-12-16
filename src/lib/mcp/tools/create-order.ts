@@ -27,7 +27,7 @@ export default defineTool({
     const s = sb(ctx);
     const { data: wsId, error: wsErr } = await s.rpc("ensure_default_workspace");
     if (wsErr) return { content: [{ type: "text", text: wsErr.message }], isError: true };
-    const order_no = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+    const order_no = `ORD-${100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)}`;
     const { data, error } = await s.from("orders").insert({
       workspace_id: wsId,
       order_no,

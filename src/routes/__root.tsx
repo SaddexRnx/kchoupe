@@ -10,11 +10,12 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "@/lib/lovable-error-reporting";
+import { reportError } from "@/lib/error-reporting";
 import { PreferencesProvider } from "@/lib/preferences";
 import { ToastProvider } from "@/components/pages/_shared";
 import { AutoTranslateProvider } from "@/lib/auto-translate";
 import { PwaInstallPrompt } from "@/components/pwa-prompt";
+import { SITE_URL } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -54,11 +55,11 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
@@ -127,13 +128,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "Organization",
               name: "KC",
-              url: "https://kchoupe.lovable.app",
+              url: SITE_URL,
               description: "AI workforce for North African commerce — trilingual AI employees that sell, support and grow your store 24/7.",
             },
             {
               "@type": "WebSite",
               name: "KC",
-              url: "https://kchoupe.lovable.app",
+              url: SITE_URL,
             },
           ],
         }),

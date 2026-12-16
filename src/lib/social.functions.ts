@@ -381,7 +381,7 @@ export const listSocialChannels = listProviderConnections;
 
 export const saveProviderConnection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { provider: ProviderId; credentials: Record<string, string>; assigned_employees?: string[] }) => {
+  .validator((input: { provider: ProviderId; credentials: Record<string, string>; assigned_employees?: string[] }) => {
     if (!input?.provider) throw new Error("provider required");
     return input;
   })
@@ -430,7 +430,7 @@ export const saveSocialChannel = saveProviderConnection;
 
 export const testProviderConnection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { provider: ProviderId }) => {
+  .validator((input: { provider: ProviderId }) => {
     if (!input?.provider) throw new Error("provider required");
     return input;
   })
@@ -468,7 +468,7 @@ export const testSocialChannel = testProviderConnection;
 
 export const disconnectProviderConnection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { provider: ProviderId }) => {
+  .validator((input: { provider: ProviderId }) => {
     if (!input?.provider) throw new Error("provider required");
     return input;
   })
@@ -771,7 +771,7 @@ export type WebhookInfo = {
 
 export const configureMessagingWebhook = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { provider: ProviderId; appOrigin: string }) => {
+  .validator((input: { provider: ProviderId; appOrigin: string }) => {
     if (!input?.provider) throw new Error("provider required");
     if (!/^https?:\/\//.test(input.appOrigin || "")) throw new Error("appOrigin required (https://…)");
     return input;
@@ -826,7 +826,7 @@ export const configureMessagingWebhook = createServerFn({ method: "POST" })
 
 export const getMessagingWebhookInfo = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { provider: ProviderId }) => input)
+  .validator((input: { provider: ProviderId }) => input)
   .handler(async ({ data, context }) => {
     const ws = await workspaceId(context);
     const { data: integ } = await context.supabase

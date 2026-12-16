@@ -281,7 +281,7 @@ function WorkspaceSection() {
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Workspace name"><input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} /></Field>
         <Field label="Workspace URL" help="Used for shared links and API callbacks.">
-          <input className={inputCls} defaultValue="kc-ai.lovable.app" />
+          <input className={inputCls} placeholder="shop.example.com" />
         </Field>
         <Field label="Default AI model">
           <select className={inputCls}>

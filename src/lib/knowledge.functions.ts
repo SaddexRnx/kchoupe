@@ -14,19 +14,18 @@ export type KnowledgeSourceRow = {
   created_at: string;
 };
 
-const EMBED_URL = "https://ai.gateway.lovable.dev/v1/embeddings";
 const EMBED_MODEL = "google/gemini-embedding-001";
 
 async function embed(texts: string[]): Promise<number[][]> {
-  const key = process.env.LOVABLE_API_KEY;
-  if (!key) throw new Error("LOVABLE_API_KEY not configured");
+  const { aiGatewayConfig } = await import("./ai-gateway.server");
+  const { baseURL, headers } = aiGatewayConfig();
   const vectors: number[][] = [];
   // Gemini embeddings: max 100 per batch
   for (let i = 0; i < texts.length; i += 50) {
     const batch = texts.slice(i, i + 50);
-    const res = await fetch(EMBED_URL, {
+    const res = await fetch(`${baseURL}/embeddings`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+      headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify({ model: EMBED_MODEL, input: batch }),
     });
     if (!res.ok) throw new Error(`Embedding failed: ${res.status} ${await res.text()}`);
@@ -85,7 +84,7 @@ export const listKnowledgeSources = createServerFn({ method: "GET" })
 
 export const deleteKnowledgeSource = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => {
+  .validator((input: { id: string }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })
@@ -131,7 +130,7 @@ async function ingest(
 
 export const scrapeWebsite = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { url: string; name?: string }) => {
+  .validator((input: { url: string; name?: string }) => {
     if (!input?.url) throw new Error("url required");
     try {
       new URL(input.url);
@@ -188,7 +187,7 @@ export const scrapeWebsite = createServerFn({ method: "POST" })
 
 export const ingestText = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { name: string; content: string }) => {
+  .validator((input: { name: string; content: string }) => {
     if (!input?.name?.trim() || !input?.content?.trim()) throw new Error("name and content required");
     return input;
   })
@@ -225,7 +224,7 @@ export const ingestText = createServerFn({ method: "POST" })
 
 export const ingestUploadedFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { name: string; storage_path: string; text: string }) => {
+  .validator((input: { name: string; storage_path: string; text: string }) => {
     if (!input?.name?.trim() || !input?.storage_path || !input?.text?.trim()) {
       throw new Error("name, storage_path and text required");
     }
@@ -265,7 +264,7 @@ export const ingestUploadedFile = createServerFn({ method: "POST" })
 
 export const searchKnowledge = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { query: string; limit?: number }) => {
+  .validator((input: { query: string; limit?: number }) => {
     if (!input?.query?.trim()) throw new Error("query required");
     return input;
   })

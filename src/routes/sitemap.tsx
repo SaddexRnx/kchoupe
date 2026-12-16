@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Map, ExternalLink, Home, Sparkles, BookOpen, ShieldCheck, ChevronRight } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 type Item = { to: string; label: string; desc?: string; icon?: any };
 type Group = { title: string; items: Item[] };
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/sitemap")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/sitemap" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/sitemap` }],
   }),
   component: SitemapPage,
 });

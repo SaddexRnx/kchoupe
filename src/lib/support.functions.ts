@@ -38,7 +38,7 @@ export const listAllTickets = createServerFn({ method: "GET" })
 
 export const createTicket = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { subject: string; body: string; priority?: string }) => i)
+  .validator((i: { subject: string; body: string; priority?: string }) => i)
   .handler(async ({ data, context }) => {
     const wsId = await firstWorkspaceId(context.supabase, context.userId);
     if (!wsId) throw new Error("Create a workspace first");
@@ -69,7 +69,7 @@ export const createTicket = createServerFn({ method: "POST" })
 
 export const listTicketMessages = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { ticketId: string }) => i)
+  .validator((i: { ticketId: string }) => i)
   .handler(async ({ data, context }) => {
     const { data: msgs, error } = await context.supabase
       .from("support_messages")
@@ -88,7 +88,7 @@ export const listTicketMessages = createServerFn({ method: "GET" })
 
 export const sendTicketMessage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { ticketId: string; body: string }) => i)
+  .validator((i: { ticketId: string; body: string }) => i)
   .handler(async ({ data, context }) => {
     const { data: ticket, error: tErr } = await context.supabase
       .from("support_tickets")
@@ -120,7 +120,7 @@ export const sendTicketMessage = createServerFn({ method: "POST" })
 
 export const closeTicket = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { ticketId: string; status: "open" | "closed" }) => i)
+  .validator((i: { ticketId: string; status: "open" | "closed" }) => i)
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("support_tickets")

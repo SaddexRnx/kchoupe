@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MarketingPage } from "@/components/marketing/page-shell";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -8,9 +9,9 @@ export const Route = createFileRoute("/terms")({
       { name: "description", content: "The terms that govern your use of KC." },
       { property: "og:title", content: "Terms of Service — KC" },
       { property: "og:description", content: "The terms that govern your use of KC." },
-      { property: "og:url", content: "https://kchoupe.lovable.app/terms" },
+      { property: "og:url", content: `${SITE_URL}/terms` },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/terms" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/terms` }],
   }),
 
   component: TermsPage,

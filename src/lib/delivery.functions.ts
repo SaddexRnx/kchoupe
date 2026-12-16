@@ -40,7 +40,7 @@ export const listCarriers = createServerFn({ method: "GET" })
 
 export const upsertCarrier = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: Partial<Carrier> & { id?: string; name: string }) => {
+  .validator((input: Partial<Carrier> & { id?: string; name: string }) => {
     if (!input.name?.trim()) throw new Error("Name required");
     return input;
   })
@@ -67,7 +67,7 @@ export const upsertCarrier = createServerFn({ method: "POST" })
 
 export const deleteCarrier = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => { if (!input.id) throw new Error("id required"); return input; })
+  .validator((input: { id: string }) => { if (!input.id) throw new Error("id required"); return input; })
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.from("carriers").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -85,7 +85,7 @@ export const listShippingZones = createServerFn({ method: "GET" })
 
 export const upsertShippingZone = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     id?: string; wilaya_code: number; home_fee: number;
     desk_fee?: number | null; free_shipping_threshold?: number | null;
     estimated_days?: number | null; active?: boolean;
@@ -115,7 +115,7 @@ export const upsertShippingZone = createServerFn({ method: "POST" })
 
 export const deleteShippingZone = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => { if (!input.id) throw new Error("id required"); return input; })
+  .validator((input: { id: string }) => { if (!input.id) throw new Error("id required"); return input; })
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.from("shipping_zones").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -124,7 +124,7 @@ export const deleteShippingZone = createServerFn({ method: "POST" })
 
 export const bulkSetShippingZones = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { fee: number; free_shipping_threshold?: number | null; wilayas?: number[] }) => {
+  .validator((input: { fee: number; free_shipping_threshold?: number | null; wilayas?: number[] }) => {
     if (!Number.isFinite(input.fee)) throw new Error("fee required");
     return input;
   })
@@ -144,7 +144,7 @@ export const bulkSetShippingZones = createServerFn({ method: "POST" })
 
 export const quoteShippingFee = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { wilaya_code: number; order_value: number; delivery_type?: "home" | "desk" }) => input)
+  .validator((input: { wilaya_code: number; order_value: number; delivery_type?: "home" | "desk" }) => input)
   .handler(async ({ data, context }) => {
     const ws = await workspaceId(context);
     const { data: res, error } = await context.supabase.rpc("calculate_shipping_fee", {
@@ -157,7 +157,7 @@ export const quoteShippingFee = createServerFn({ method: "POST" })
 
 export const assignShipment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { order_id: string; carrier_id?: string | null; tracking_number?: string | null; shipping_status?: string }) => {
+  .validator((input: { order_id: string; carrier_id?: string | null; tracking_number?: string | null; shipping_status?: string }) => {
     if (!input.order_id) throw new Error("order_id required");
     return input;
   })
@@ -172,7 +172,7 @@ export const assignShipment = createServerFn({ method: "POST" })
 
 export const listDeliveryHistory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { order_id: string }) => input)
+  .validator((input: { order_id: string }) => input)
   .handler(async ({ data, context }) => {
     const { data: rows, error } = await context.supabase
       .from("delivery_status_history").select("id,status,note,created_at,created_by")
@@ -183,7 +183,7 @@ export const listDeliveryHistory = createServerFn({ method: "POST" })
 
 export const updateOrderDelivery = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     id: string; wilaya_code?: number | null; commune?: string | null; address?: string | null;
     customer_phone?: string | null; delivery_type?: "home" | "desk" | "pickup"; delivery_fee?: number; cod_amount?: number | null;
   }) => { if (!input.id) throw new Error("id required"); return input; })

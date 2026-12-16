@@ -44,7 +44,7 @@ export const listConversations = createServerFn({ method: "GET" })
 
 export const listMessages = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { conversation_id: string }) => {
+  .validator((input: { conversation_id: string }) => {
     if (!input?.conversation_id) throw new Error("conversation_id required");
     return input;
   })
@@ -60,7 +60,7 @@ export const listMessages = createServerFn({ method: "POST" })
 
 export const createConversation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
+  .validator((input: {
     external_user: string; channel?: string; first_message?: string;
     ai_employee_id?: string | null; ai_employee_name?: string | null;
   }) => {
@@ -91,7 +91,7 @@ export const createConversation = createServerFn({ method: "POST" })
 
 export const sendReply = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { conversation_id: string; body: string; sender?: string }) => {
+  .validator((input: { conversation_id: string; body: string; sender?: string }) => {
     if (!input?.conversation_id) throw new Error("conversation_id required");
     if (!input?.body?.trim()) throw new Error("body required");
     return input;
@@ -116,7 +116,7 @@ export const sendReply = createServerFn({ method: "POST" })
 
 export const updateConversationStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string; status: InboxConvo["status"] }) => {
+  .validator((input: { id: string; status: InboxConvo["status"] }) => {
     if (!input?.id) throw new Error("id required");
     return input;
   })

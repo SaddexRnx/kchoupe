@@ -5,7 +5,7 @@ import { translateBatch } from "./translate.functions";
 
 /**
  * Auto-translate any English text nodes / placeholders / titles / aria-labels
- * to the active language (fr/ar) using Lovable AI, with a persistent
+ * to the active language (fr/ar) using the built-in AI, with a persistent
  * localStorage cache so we only pay per unique phrase once.
  */
 

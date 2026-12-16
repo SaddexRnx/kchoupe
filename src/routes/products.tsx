@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { setNoIndexHeader } from "@/lib/noindex";
 import { AppShell } from "@/components/app-shell";
 import { Products } from "@/components/pages/products";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/products")({
   beforeLoad: () => setNoIndexHeader(),
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/products")({
       { title: "Products — KC" },
       { name: "robots", content: "noindex, nofollow" },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/products" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/products` }],
   }),
   component: () => (
     <AppShell active="products">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { MarketingPage } from "@/components/marketing/page-shell";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/status")({
   head: () => ({
@@ -9,9 +10,9 @@ export const Route = createFileRoute("/status")({
       { name: "description", content: "Live status of the KC platform and its integrations." },
       { property: "og:title", content: "Status — KC" },
       { property: "og:description", content: "Live status of the KC platform and its integrations." },
-      { property: "og:url", content: "https://kchoupe.lovable.app/status" },
+      { property: "og:url", content: `${SITE_URL}/status` },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/status" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/status` }],
   }),
   component: StatusPage,
 });

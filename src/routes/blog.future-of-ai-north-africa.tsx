@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MarketingPage } from "@/components/marketing/page-shell";
 import { MessageCircle, ShoppingBag, CreditCard, Languages } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
-const URL = "https://kchoupe.lovable.app/blog/future-of-ai-north-africa";
+const URL = `${SITE_URL}/blog/future-of-ai-north-africa`;
 const TITLE = "The Future of AI in North African E-commerce: Conversational Commerce in the Maghreb";
 const DESCRIPTION =
   "How conversational AI on WhatsApp and Instagram is reshaping e-commerce in Algeria, Tunisia and Morocco — with CIB, BaridiMob and trilingual (Arabic, French, Darija) support.";
