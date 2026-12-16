@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { amIAdmin } from "@/lib/admin.functions";
 import { AdminPanel } from "@/components/admin-panel";
 import { Shield } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/admin")({
   beforeLoad: () => setNoIndexHeader(),
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/admin")({
       { title: "Admin — KC" },
       { name: "robots", content: "noindex, nofollow" },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/admin" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/admin` }],
   }),
   component: AdminGate,
 });

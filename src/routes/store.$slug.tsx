@@ -1,6 +1,7 @@
 // Public storefront — anonymous browsers can view an enabled workspace's catalog.
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { SITE_URL } from "@/lib/site";
 
 const loadStorefront = createServerFn({ method: "GET" })
   .validator((i: { slug: string }) => i)
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/store/$slug")({
     return res;
   },
   head: ({ loaderData, params }) => ({
-    links: [{ rel: "canonical", href: `https://kchoupe.lovable.app/store/${encodeURIComponent(params.slug)}` }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/store/${encodeURIComponent(params.slug)}` }],
     meta: loaderData ? [
       { title: `${loaderData.ws.name} — KC Store` },
       { name: "description", content: loaderData.ws.storefront_tagline ?? `Shop ${loaderData.ws.name} online.` },

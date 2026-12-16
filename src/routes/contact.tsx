@@ -3,6 +3,7 @@ import { useState } from "react";
 import { MarketingPage } from "@/components/marketing/page-shell";
 import { useToast } from "@/components/pages/_shared";
 import { Mail, MessageCircle, MapPin, Send } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -11,9 +12,9 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Talk to the KC team about your store, integrations or a demo." },
       { property: "og:title", content: "Contact KC" },
       { property: "og:description", content: "Reach the team — sales, support, partnerships." },
-      { property: "og:url", content: "https://kchoupe.lovable.app/contact" },
+      { property: "og:url", content: `${SITE_URL}/contact` },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
   }),
 
   component: ContactPage,

@@ -15,6 +15,7 @@ import { PreferencesProvider } from "@/lib/preferences";
 import { ToastProvider } from "@/components/pages/_shared";
 import { AutoTranslateProvider } from "@/lib/auto-translate";
 import { PwaInstallPrompt } from "@/components/pwa-prompt";
+import { SITE_URL } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -127,13 +128,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "Organization",
               name: "KC",
-              url: "https://kchoupe.lovable.app",
+              url: SITE_URL,
               description: "AI workforce for North African commerce — trilingual AI employees that sell, support and grow your store 24/7.",
             },
             {
               "@type": "WebSite",
               name: "KC",
-              url: "https://kchoupe.lovable.app",
+              url: SITE_URL,
             },
           ],
         }),

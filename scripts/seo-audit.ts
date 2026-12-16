@@ -61,7 +61,7 @@ for (const file of walk(ROOT)) {
   const slug = routeSlugFromFile(file);
   if (shouldSkip(slug)) continue;
 
-  const src = readFileSync(file, "utf8");
+  const src = readFileSync(file, "utf8").replaceAll("${SITE_URL}", BASE_URL);
   if (!/createFileRoute\(/.test(src)) continue;
 
   const priv = isPrivate(slug);

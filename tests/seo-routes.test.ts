@@ -56,7 +56,7 @@ function loadRoutes(): Route[] {
     const rel = relative(ROOT, file);
     const slug = rel.replace(/\.tsx?$/, "").replace(/\/index$/, "").replace(/\.index$/, "");
     if (SKIP_PREFIXES.some((p) => slug.startsWith(p))) continue;
-    const src = readFileSync(file, "utf8");
+    const src = readFileSync(file, "utf8").replaceAll("${SITE_URL}", BASE_URL);
     if (!/createFileRoute\(/.test(src)) continue;
     const top = slug.split(/[/.]/)[0];
     const canonicalMatch = src.match(/rel:\s*['"]canonical['"]\s*,\s*href:\s*['"`]([^'"`]+)['"`]/i);

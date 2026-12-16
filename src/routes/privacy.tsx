@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MarketingPage } from "@/components/marketing/page-shell";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -8,9 +9,9 @@ export const Route = createFileRoute("/privacy")({
       { name: "description", content: "How KC collects, uses and protects your data." },
       { property: "og:title", content: "Privacy Policy — KC" },
       { property: "og:description", content: "How KC collects, uses and protects your data." },
-      { property: "og:url", content: "https://kchoupe.lovable.app/privacy" },
+      { property: "og:url", content: `${SITE_URL}/privacy` },
     ],
-    links: [{ rel: "canonical", href: "https://kchoupe.lovable.app/privacy" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/privacy` }],
   }),
 
   component: PrivacyPage,

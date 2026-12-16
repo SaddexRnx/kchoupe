@@ -81,6 +81,16 @@ export function AuthPage({ mode }: { mode: "login" | "signup" }) {
   };
 
   const google = async () => {
+    // Off Lovable, turn on Google in your Supabase project and set
+    // VITE_GOOGLE_LOGIN=supabase to sign in through it directly.
+    if (import.meta.env.VITE_GOOGLE_LOGIN === "supabase") {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) toast.push({ kind: "error", title: "Google sign-in failed", body: error.message });
+      return;
+    }
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (result.error) {
       toast.push({ kind: "error", title: "Google sign-in failed", body: (result.error as any)?.message ?? "Please try again." });
